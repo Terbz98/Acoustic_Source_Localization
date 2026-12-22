@@ -2,7 +2,11 @@
   <img src="assets/readme/hero.svg" width="100%" alt="Acoustic Source Localization: two microphone arrays 1 m apart each measure the direction of a sound; their bearings cross 36.9° apart at a source 1.5 m away, which gives the distance">
 </p>
 
+# Acoustic Source Localization
+
 Two spherical microphone arrays each measure **which direction** a sound comes from. Where their two bearings cross gives **how far away** it is. A live Python program does this about ten times a second and turns an Insta360 X4's 360° view to face the sound, while an offline MATLAB pipeline reproduces and audits every result.
+
+**Project documents** (NTHU EE undergraduate project, group B712): [report](docs/report_B712.pdf) · [abstract](docs/abstract_B712.pdf) · [poster](docs/poster_B712.pdf)
 
 <table>
   <tr>
@@ -24,12 +28,6 @@ Two spherical microphone arrays each measure **which direction** a sound comes f
 <p align="center">
   <img src="assets/readme/results.svg" width="100%" alt="Measured results: direction error under 3° and distance error 2–4% on tape-measured takes at 1.5 m (arrays 1 m apart); median direction error 2–12° for passing cars outdoors; elevation within 1° for claps 22° and 44° up an outdoor stairway">
 </p>
-
-<p align="center">
-  <a href="docs/poster_B712.pdf"><img src="docs/poster_B712.png" width="600" alt="Exhibition poster, group B712: Real-Time 3D Sound Source Localization Using Two Spherical Microphone Arrays and a 360° Camera, with the method, the three test environments and their results"></a>
-</p>
-
-**Project documents** (NTHU EE undergraduate project, group B712): [report](docs/report_B712.pdf) · [abstract](docs/abstract_B712.pdf) · [poster](docs/poster_B712.pdf)
 
 ## Why two arrays
 
@@ -110,7 +108,8 @@ Source about 1.5 m away. "Live" means the recording was replayed through the rea
 - **Elevation** reads +15.6° against about +16–17° measured three independent ways (Zylia only; see limitations).
 - Takes with an **unmeasured rig rotation** give +60 to +109% distance error with the same method. That's why the recording protocol below exists.
 
-### Live, in a sound-proof room
+<details>
+<summary><b>Live, in a sound-proof room: view typically 1° from the mouth, voice distance typically 0.15 m off</b></summary>
 
 28 September 2026: 3 min 15 s of talking, clapping, walking behind the rig and a phone playing bird song, with the mics 1 m apart and the X4 in the middle. The truth comes from the X4 pictures the tracker saves for every sound: where the mouth or phone is in the picture (direction), and the person's height and feet in the 360° frame (distance). No tape measure, so read these as good estimates.
 
@@ -122,7 +121,10 @@ Source about 1.5 m away. "Live" means the recording was replayed through the rea
 | Distance of a voice 1.3–1.8 m away | typically 0.15 m off (from 0.3 m short to 0.6 m far) |
 | Stomps and steps on the floor | direction right, distance 0.2–1 m too far |
 
-### Live elevation test outdoors
+</details>
+
+<details>
+<summary><b>Live elevation test outdoors: within 1° for claps 22° and 44° up</b></summary>
 
 26 October 2026: claps from the first- and second-floor landings of an outdoor stairway, roughly straight ahead of the rig (mics 1.6 m apart). The truth is where the clapper's chest is in the X4's 360° picture saved with each sound (one pixel row = one elevation).
 
@@ -133,7 +135,10 @@ Source about 1.5 m away. "Live" means the recording was replayed through the rea
 
 Distance wasn't tested here: both landings were too far for a 1.6 m gap to range reliably (beyond about 3× the gap).
 
-### Live azimuth test outdoors: passing cars
+</details>
+
+<details>
+<summary><b>Live azimuth test outdoors, passing cars: median error 2° to 12°</b></summary>
 
 6 October 2026: cars and a minibus passing in two lanes in front of the rig (mics 1.6 m apart), 4.5 m and 7.25 m from the camera. The truth is each car's position in the X4 video together with its measured lane distance, compared with the Zylia's azimuth at the same moment.
 
@@ -144,6 +149,14 @@ Distance wasn't tested here: both landings were too far for a 1.6 m gap to range
 | 25–65° to the right | **9°** | **2°** |
 
 Median azimuth error. Passes were left out when something louder covered the car: a car in the closer lane, a loud car hidden behind trees, or people talking by the rig. The audio and video clocks drifted by up to 2.4 s within these recordings, so each pass was lined up in time on its own. Distance wasn't usable for traffic: both lanes were beyond 3× the gap.
+
+</details>
+
+## Poster
+
+<p align="center">
+  <a href="docs/poster_B712.pdf"><img src="docs/poster_B712.png" width="600" alt="Exhibition poster, group B712: Real-Time 3D Sound Source Localization Using Two Spherical Microphone Arrays and a 360° Camera, with the method, the three test environments and their results"></a>
+</p>
 
 ## Hardware
 
